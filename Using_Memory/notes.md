@@ -28,7 +28,7 @@ BUT IN x86 TERMINOLOGY `WORD` SPECIALLY MEANS 16 BITS
 
 ### making custom register
 
-syntax: `regname: .size` Eg: `reg16: .word`.
+syntax: `regname: .size` Eg: `reg16: .word 0xab`.
 
 ---
 
@@ -41,3 +41,43 @@ mov rax, [reg16]  <!--  => rax reads 2 bytes from reg16 and 6 bytes from address
 lea rax, [reg16] <!-- => rax reads the 8 byte address of the reg16 -->
 <!-- for the case reg16: .word -->
 ```
+
+### Register Segments
+
+| 64 bit | 32 bit | 16bit | 8bits |
+| ------ | ------ | ----- | ----- |
+| RAX    | EAX    | AX    | AH/AL |
+
+---
+
+### how data of custom register is stored in memory address
+
+```asm
+.data
+reg17: .quad 0x0123456789abcdef
+<!-- suppose reg17 has memory address of 0x403000 then ef is stored in 0x403000, cd is stored in 0x403001 and cont upto 8 bytes since reg17 is quad ie 8 byte custom register -->
+```
+
+Adding 8 bytes to address of reg17 gives us the address of reg18 (if we made another custom register) example:
+
+```asm
+_start:
+lea rax, [reg17]
+<!-- this means go to reg17 and grab me the value stored in that register -->
+
+add rax, 8
+<!-- increase the rax by 8 bytes, now rax is pointing to reg18 -->
+
+mov rbx, [rax]
+<!-- this means go to rax and grab what is in it, rax gives the value of reg18 because we increased the rax by 8 bytes -->
+
+<!-- we can get the only half of register value if we add only 4 bytes: pointer arithmetic in c  -->
+
+
+.data
+
+reg17: .quad 0x0123456789abcdef
+reg18: .quad 0xbbbbbbbbbbbbbbbb
+```
+
+THE ABOVE EXAMPLE IS SAME AS POINTER ARITHMETIC IN C
