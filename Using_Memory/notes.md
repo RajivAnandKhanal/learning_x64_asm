@@ -81,3 +81,24 @@ reg18: .quad 0xbbbbbbbbbbbbbbbb
 ```
 
 THE ABOVE EXAMPLE IS SAME AS POINTER ARITHMETIC IN C
+
+### Adding data to custom made registers
+
+```asm
+
+_start:
+mov rax, 0x123456
+<!-- move to rax -->
+
+lea rbx, [mem]
+<!-- add address of mem register into rbx -->
+
+mov [mem], rax
+<!-- derefrence the mem and add value of rax into mem -->
+
+mov rcx, [mem]
+<!-- rcx has the same data mem has ie data sent to mem via rax -->
+
+.data
+mem: .quad 0x0
+```
