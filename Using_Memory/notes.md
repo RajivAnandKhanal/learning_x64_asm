@@ -4,13 +4,13 @@
 .text
 ```
 
-This `.text` tells the assembler that anything below that is treated as executable code.
+This `.text` tells the assembler that anything below that is treated as executable code. When the program runs, its code is mapped to RAM. It stores what the program does (eg-> \_start: )
 
 ```
 .data
 ```
 
-This `.data` tells assembler or linker that anything under data is actual data that we wanna put on the RAM.
+This `.data` tells assembler or linker that anything under data is actual data that we wanna put on the RAM. And is different from. It stores what the program is storing(eg-> global vars)
 
 ---
 
@@ -26,7 +26,7 @@ BUT IN x86 TERMINOLOGY `WORD` SPECIALLY MEANS 16 BITS
 64 bits = 8 bytes = QUARD WORD
 ```
 
-### making custom register
+### making custom lable (refrencing to the ram OR creating a memory location in RAM that can be used via label)
 
 syntax: `regname: .size` Eg: `reg16: .word 0xab`.
 
@@ -50,12 +50,14 @@ lea rax, [reg16] <!-- => rax reads the 8 byte address of the reg16 -->
 
 ---
 
-### how data of custom register is stored in memory address
+### how data of custom label ( just memory address ) is stored in memory address
 
 ```asm
 .data
 reg17: .quad 0x0123456789abcdef
 <!-- suppose reg17 has memory address of 0x403000 then ef is stored in 0x403000, cd is stored in 0x403001 and cont upto 8 bytes since reg17 is quad ie 8 byte custom register -->
+
+<!-- this is same concept as how c's pointer points to first address of char -->
 ```
 
 Adding 8 bytes to address of reg17 gives us the address of reg18 (if we made another custom register) example:
@@ -82,7 +84,7 @@ reg18: .quad 0xbbbbbbbbbbbbbbbb
 
 THE ABOVE EXAMPLE IS SAME AS POINTER ARITHMETIC IN C
 
-### Adding data to custom made registers
+### Adding data to custom made label
 
 ```asm
 
@@ -101,4 +103,18 @@ mov rcx, [mem]
 
 .data
 mem: .quad 0x0
+```
+
+### reserving specific bytes in memory via custom label
+
+```asm
+mem: .skip 1024 0xff
+```
+
+```text
+It means:
+mem: -> Defines a label representing the starting memory address.
+.skip -> Reserves a specified number of bytes in memory.
+1024 -> Reserves 1024 bytes (1 KB).
+0xff -> Fills those bytes with the value 0xFF (255 in decimal).
 ```
