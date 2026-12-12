@@ -114,7 +114,7 @@ mem: .skip 1024 0xff
 ```text
 It means:
 mem: -> Defines a label representing the starting memory address.
-.skip -> Reserves a specified number of bytes in memory.
+.skip/.space -> Reserves a specified number of bytes in memory.
 1024 -> Reserves 1024 bytes (1 KB).
 0xff -> Fills those bytes with the value 0xFF (255 in decimal).
 ```

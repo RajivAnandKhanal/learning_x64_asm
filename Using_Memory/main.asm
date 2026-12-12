@@ -1,5 +1,7 @@
 # set the memory to take specific value
 
+# solution 1
+
 .intel_syntax noprefix
 .global _start
 .text
