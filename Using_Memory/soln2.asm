@@ -30,5 +30,6 @@ mov [rsi], eax
 ;# if we had used rax, then rest of 5 bytes would be 00
 
 ;# security note: if we uesd the smaller subset like al then the upper value of rax is not automatically zeroed and may contain the data, so we need to explictily zero them 
+
 .data:
 mem: .skip 1024 0xff
