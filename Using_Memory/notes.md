@@ -21,9 +21,9 @@ BUT IN x86 TERMINOLOGY `WORD` SPECIALLY MEANS 16 BITS
 
 ```
 8 bits = 1 byte
-16 bits = 2 bytes = WORD
-32 bits = 4 bytes = DOUBLE WORD
-64 bits = 8 bytes = QUARD WORD
+16 bits = 2 bytes = WORD		IN GNU Assembler(.word)
+32 bits = 4 bytes = DOUBLE WORD		IN GNU Assmebler(.long)
+64 bits = 8 bytes = QUARD WORD		IN GNU Assmeblet(.quard)
 ```
 
 ### making custom lable (refrencing to the ram OR creating a memory location in RAM that can be used via label)
